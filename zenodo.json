@@ -1,0 +1,26 @@
+{
+  "title": "CondensateRao: A Fail-Closed Fisher-Rao Mesoscale Bridge Between Sequence Grammar and Cellular Transcriptional States",
+  "upload_type": "software",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Maino, Nicholas Clifford",
+      "affiliation": "Independent Researcher, Melbourne, Victoria, Australia",
+      "orcid": "0009-0007-6650-5879"
+    }
+  ],
+  "description": "Deterministic, fail-closed information-geometric calibration (n=63 hnRNPA1-LCD observations across Alshareedah et al. Nat. Phys. 2024 and Bremer et al. Nat. Chem. 2022) bridging molecular structure/kinase wiring (AlphaFold 3 / AlphaFold Kinome) and perturbation transcriptomics (CellGemma). Establishes an empirical null result for heterotypic Y-F cooperativity (c_YF = -0.0086 +/- 0.0483), computes exact Schur-complement profile Fisher information and D-optimal wet-lab VPT targets, and enforces strict domain-of-validity guards.",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "biomolecular condensates",
+    "Fisher-Rao information geometry",
+    "hnRNPA1-LCD",
+    "CellGemma",
+    "Virtual Cell",
+    "rheology",
+    "optimal experimental design",
+    "fail-closed modeling"
+  ],
+  "version": "1.0.0"
+}

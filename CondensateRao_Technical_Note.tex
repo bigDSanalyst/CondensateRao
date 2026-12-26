@@ -1,0 +1,104 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black
+}
+
+\title{\textbf{CondensateRao: A Fail-Closed Fisher--Rao Mesoscale Bridge Between Sequence Grammar and Cellular Transcriptional States}}
+\author{Nicholas Clifford Maino III\\
+\small Independent Researcher, Melbourne, Victoria, Australia\\
+\small ORCID: \texttt{0009-0007-6650-5879} \quad $\cdot$ \quad GitHub: \texttt{bigDSanalyst}}
+\date{December 26, 2026 \quad $\cdot$ \quad Calibration SHA: \texttt{180fb8f51c11562a}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Foundation models for cellular biology now span folded atomic structure and post-translational signaling (\textit{AlphaFold~3}, \textit{AlphaFold~Kinome}) at the molecular layer and single-cell perturbation transcriptomics (\textit{CellGemma}) at the cellular gene-regulatory layer. Between these scales lies a critical mesoscale blind spot: disordered low-complexity domains (LCDs) undergo liquid--liquid phase separation whose collective viscoelasticity ($\eta_0$), coexistence concentration ($c_{\mathrm{sat}}$), and single-chain compaction ($\nu_{\mathrm{app}}$) govern pathology without requiring immediate changes in mRNA abundance. Here we introduce \textbf{CondensateRao}, a deterministic, fail-closed information-geometric framework calibrated jointly across $n = 63$ experimental measurements on the fixed-length \texttt{hnRNPA1-LCD} backbone ($L = 134\text{--}139\text{ aa}$, $|\mathrm{NCPR}| \le 0.12$; Alshareedah et al., \textit{Nat.\ Phys.}\ 2024; Bremer et al., \textit{Nat.\ Chem.}\ 2022). Fitting the full 8-parameter physical order parameter $S_{\mathrm{FR}}$ live via Birge-scaled nonlinear least squares yields an empirical null result for heterotypic Tyrosine--Phenylalanine sticker cooperativity ($c_{YF} = -0.0086 \pm 0.0483$), confirmed by exact profile likelihood ($\Delta\chi^2$) and Schur-complement Fisher information eigenspectrum analysis ($\kappa = \lambda_1/\lambda_3 = 7.5$, with the softest eigenmode $96.6\%$ aligned with $c_{YF}$). Evaluating the biophysical aromatic regime against \textit{CellGemma} K562 CRISPRi knockdowns (\texttt{FUS}, \texttt{EWSR1}, \texttt{TAF15}, \texttt{HNRNPA1}) establishes a clean scale-decoupling boundary, while strict domain-of-validity guards prevent uncalibrated out-of-domain extrapolation.
+\end{abstract}
+
+\section{The Mesoscale Blind Spot in Virtual Cell Stacks}
+Recent foundation models address biological organization at two separated scales:
+\begin{enumerate}
+    \item \textbf{Molecular Structure \& Enzymatic Wiring:} \textit{AlphaFold~3} and \textit{AlphaFold~Kinome} (Wang et al./DeepMind, Dec.\ 2026) resolve folded protein complexes and serine/threonine kinase substrate phosphorylation networks across 372 human kinases. However, disordered low-complexity domains (LCDs) lack a single static tertiary fold, and enzymatic phosphorylation predictions do not yield bulk material phase states.
+    \item \textbf{Whole-Cell Perturbation Transcriptomics:} \textit{CellGemma} (Wang, Mahmoudieh et al., Dec.\ 2026; \texttt{google/cellgemma-e4b}) models cells as ordered ``cell sentences'' of $\sim 20{,}000$ active genes across $564\text{M}+$ single-cell states to predict differential mRNA shifts following small-molecule, cytokine, or CRISPR perturbations. However, LCD sequence mutations or post-translational modifications can drive liquid-to-gel aging and pathological fibrillization without altering steady-state transcript counts, and unconstrained generative outputs lack physical domain refusal.
+\end{enumerate}
+
+\textbf{CondensateRao} occupies the intermediate mesoscale soft-matter layer, mapping canonical LCD primary sequences directly to experimentally calibrated rheology, phase coexistence, and polymer scaling while enforcing fail-closed refusal outside its calibrated manifold.
+
+\section{Multi-Observable Fisher--Rao Unification ($n = 63$)}
+For a canonical 20-letter amino-acid sequence of length $L$, sticker counts $(n_Y, n_F, n_W)$, charged residues $(n_R, n_K, n_D, n_E)$, Glycine/Serine spacer counts $(n_G, n_S)$, and net charge per residue $\mathrm{NCPR} = (n_R + n_K - n_D - n_E)/L$, we define the scalar Fisher--Rao order parameter:
+\begin{equation}
+S_{\mathrm{FR}}(\theta) = \frac{n_Y + w_F n_F + w_W n_W + c_{YF}\sqrt{n_Y n_F} + w_R n_R + w_K n_K + w_{GS}(n_G - n_S)}{L} + a_1\,\mathrm{NCPR} + a_2\,\mathrm{NCPR}^2,
+\end{equation}
+with Tyrosine anchored at $w_Y \equiv 1.000$. Each experimental observable $y_k$ is linked via an affine projection $y_k = \alpha_k + \beta_k S_{\mathrm{FR}}(\theta)$ across four Birge-scaled datasets ($n = 63$ total observations): video particle tracking zero-shear viscosity $\ln\eta_0$ at $22\,^\circ\mathrm{C}$ ($n=7$, Birge factor $13.7177$), coexistence saturation concentration $\ln c_{\mathrm{sat}}$ at $22\,^\circ\mathrm{C}$ ($n=7$, Birge $2.4393$) and $4\,^\circ\mathrm{C}$ ($n=28$, Birge $4.9329$), and small-angle X-ray scattering (SAXS) apparent polymer scaling exponent $\nu_{\mathrm{app}}$ ($n=21$, Birge $1.4770$).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Joint 8-parameter physical calibration across $n=63$ \texttt{hnRNPA1-LCD} observations (SHA \texttt{180fb8f51c11562a}; pooled within-observable $R^2 = 0.7993$).}
+\label{tab:params}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Physical Role} & \textbf{Estimate $\pm 1\sigma$} & \textbf{Observable Projections ($\alpha_k, \beta_k, R^2$)} \\
+\midrule
+$w_Y$ & Tyrosine aromatic sticker (anchor) & $1.0000$ (fixed) & $\ln\eta_0\ (22\,^\circ\mathrm{C})$: $\alpha=-7.2708,\ \beta=+49.9948,\ R^2=0.927$ \\
+$w_F$ & Phenylalanine aromatic sticker & $0.8482 \pm 0.0234$ & $\ln c_{\mathrm{sat}}\ (22\,^\circ\mathrm{C},\ \mu\mathrm{M})$: $\alpha=+16.6196,\ \beta=-77.4316,\ R^2=0.960$ \\
+$w_W$ & Tryptophan aromatic sticker & $1.4919 \pm 0.0343$ & $\ln c_{\mathrm{sat}}\ (4\,^\circ\mathrm{C},\ \mathrm{mM})$: $\alpha=+8.6651,\ \beta=-84.9099,\ R^2=0.684$ \\
+$c_{YF}$ & Heterotypic Y--F cooperativity & $-0.0086 \pm 0.0483$ & SAXS $\nu_{\mathrm{app}}$: $\alpha=+0.5590,\ \beta=-0.7836,\ R^2=0.717$ \\
+$w_R$ & Arginine cation--$\pi$ weight & $+0.2358 \pm 0.0609$ & \textit{Neutral charge optimum:} $\mathrm{NCPR}_0 = -a_1/(2a_2) = +0.0417$ \\
+$w_K$ & Lysine electrostatic weight & $-0.4540 \pm 0.0890$ & \textit{In-domain length:} $L \in [134, 139]\text{ aa}$ \\
+$w_{GS}$ & Glycine--Serine spacer shift & $+0.0265 \pm 0.0106$ & \textit{In-domain charge:} $|\mathrm{NCPR}| \le 0.12$ \\
+$a_1, a_2$ & Linear \& parabolic NCPR terms & $+0.3698 \pm 0.0668,\ -4.4320 \pm 0.8742$ & \textit{Execution:} Deterministic CPU ($<5\text{ ms/query}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_manifolds.png}
+\caption{Multi-observable Fisher--Rao collapse across $n=63$ \texttt{hnRNPA1-LCD} variants: (A) $22\,^\circ\mathrm{C}$ zero-shear viscosity $\eta_0$, (B) $22\,^\circ\mathrm{C}$ and $4\,^\circ\mathrm{C}$ coexistence saturation concentrations $c_{\mathrm{sat}}$, and (C) single-chain SAXS scaling exponents $\nu_{\mathrm{app}}$.}
+\label{fig:manifolds}
+\end{figure}
+
+\section{Information Geometry, Exact Profile Likelihood, and Wet-Lab OED}
+Rather than assuming additive aromatic weights ($c_{YF} = 0$) \textit{a priori}, \textbf{CondensateRao} estimates $c_{YF} = -0.0086 \pm 0.0483$ directly from the joint Jacobian, establishing an empirical null result consistent with additive $\pi\text{--}\pi$ sticker energetics within $0.18\sigma$. Constructing the $3\times 3$ Schur-complement profile Fisher information metric $G_{\mathrm{eff}}(w_F, w_W, c_{YF}) = G_{aa} - G_{an}G_{nn}^{-1}G_{na}$ yields eigenvalues $\lambda_1 = 3134.81$, $\lambda_2 = 738.47$, and $\lambda_3 = 419.18$ ($\kappa = \lambda_1/\lambda_3 = 7.5$), where the softest eigenvector $(-0.045, +0.180, +0.983)^\top$ has $96.6\%$ squared projection onto $c_{YF}$. Exact warm-started nonlinear profile likelihood $\Delta\chi^2(c_{YF})$ matches the quadratic Fisher approximation across the $1\sigma$ interval (Figure~\ref{fig:oed}A).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_profile_oed.png}
+\caption{(A) Exact nonlinear profile likelihood $\Delta\chi^2(c_{YF})$ versus quadratic Schur-FIM approximation confirming $c_{YF} \approx 0$. (B) Live D-optimal information gain $\Delta\log\det G_{\mathrm{eff}}$ ranking candidate wet-lab VPT experiments.}
+\label{fig:oed}
+\end{figure}
+
+Evaluating candidate single-experiment additions to the $22\,^\circ\mathrm{C}$ VPT dataset via $\Delta\log\det G_{\mathrm{eff}}$ identifies \texttt{-30G+30S} ($7\text{Y}/12\text{F}$, predicted $\eta_0 = 0.64\text{ Pa}\cdot\text{s}$) as the top D-optimal target ($\Delta\log\det G_{\mathrm{eff}} = +0.1362$, reducing $\sigma(c_{YF})$ by $6.27\%$ to $0.0453$) because perturbing the Gly/Ser spacer background breaks spacer--cooperativity covariance, ahead of the balanced \texttt{10Y/9F} construct ($\Delta\log\det G_{\mathrm{eff}} = +0.0798$, $-3.40\%$ in $\sigma(c_{YF})$).
+
+\section{Scale Decoupling from \textit{CellGemma} and Fail-Closed Boundaries}
+Querying \textit{CellGemma} on K562 CRISPRi knockdowns of FET/hnRNP family members (\texttt{FUS}, \texttt{EWSR1}, \texttt{TAF15}, \texttt{HNRNPA1}) demonstrates a clean scale decoupling: differential gene sentences are dominated by cell-type-specific ribosomal, histone, nucleolar, and stress-response programs rather than local aromatic sticker purity. Consequently, \textbf{CondensateRao} and \textit{CellGemma} act as orthogonal layers in a multi-scale virtual cell architecture:
+\begin{itemize}
+    \item \textbf{Chain-Length Identifiability Guard ($L \in [134, 139]\text{ aa}$):} Because all 63 calibration points sit on the fixed-length \texttt{A1-LCD} backbone, the sticky-Rouse length exponent $\alpha$ in $\eta_0 \propto L^\alpha e^{bS}$ is unidentifiable; longer domains such as \texttt{FUS-LCD} ($1\text{--}163$, $L=163\text{ aa}$) are refused fail-closed.
+    \item \textbf{Single-Component Electrostatic Guard ($|\mathrm{NCPR}| \le 0.12$):} Parabolic repulsion $a_2\,\mathrm{NCPR}^2$ describes homotypic single-component condensates and refuses heterotypic RNA-neutralized coacervates such as \texttt{[RGYGG]5} ($L=25\text{ aa}$, $\mathrm{NCPR}=+0.200$).
+    \item \textbf{Canonical Alphabet Enforcement:} Non-IUPAC characters raise an immediate fail-closed validation error rather than silent imputation.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{alshareedah2024} Alshareedah, I., et al. (2024). Sequence-specific interactions determine viscoelasticity and ageing dynamics of protein condensates. \textit{Nature Physics}, 20, 1482--1491.
+\bibitem{bremer2022} Bremer, A., et al. (2022). Deciphering how naturally occurring sequence features impact the phase behaviours of disordered prion-like domains. \textit{Nature Chemistry}, 14, 196--207.
+\bibitem{wang2026cellgemma} Wang, E., Mahmoudieh, P., Zhou, W., et al. (2026). Predicting Transcriptional Responses to Diverse Perturbations with CellGemma. \textit{bioRxiv} / Google DeepMind Technical Report, \url{https://doi.org/10.64898/2026.12.02.770332}.
+\bibitem{alphafoldkinome2026} Google DeepMind AlphaFold Kinome Team (2026). AlphaFold Kinome: Mapping the internal wiring of the cell. Google DeepMind Technical Report, Dec.\ 10, 2026.
+\end{thebibliography}
+
+\end{document}
