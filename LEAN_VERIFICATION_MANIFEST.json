@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "profile": "Init-only (zero Mathlib dependency)",
+  "files": {
+    "lean4/CondensateRao/DecouplingCertificate.lean": "9de3e1069d5a4e6b6c7131e0e297dbb694763995189d31d415e68d10264d5baf",
+    "lean4/CondensateRao/DomainGuards.lean": "faca89f78b72ffeebc276af051434ad49eedae22e6f3dccfad2f7d559cebfda8",
+    "lean4/CondensateRao/FisherRaoBounds.lean": "c4a68827645aec32163ac9902decddbb71ab12fda7fa9075ef11c824044840e5"
+  }
+}
